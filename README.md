@@ -42,8 +42,42 @@ npm start
 | `preload.js` | 主进程与渲染进程之间的安全 IPC 桥 |
 | `renderer.js` | 帧动画、气泡/粒子、按键联动与爪印 |
 | `index.html` / `styles.css` | 页面结构与样式（宠物素材、SVG 键盘） |
-| `assets/sprites/` | 布布和一二各 10 帧透明 PNG |
+| `assets/sprites/` | 布布和一二各 10 帧透明 PNG；`sprites.js` 为自动生成的素材清单 |
 | `assets/*.gif` | 生成透明帧用的原始 GIF |
+| `tools/gif-to-sprites.js` | GIF → 透明 PNG 帧序列转换器 |
+| `tools/sprites.config.json` | 各宠物素材的转换预设 |
+
+## 更换宠物动图
+
+转换器会完成：剥离卡片底色和杂边、清理描边、擦掉文字、补内部空洞、保护五官/腮红、裁掉会糊住键盘的底部残条。
+
+```bash
+npm install          # 首次安装会带上 gifuct-js / pngjs
+npm run sprites      # 按 tools/sprites.config.json 转换全部预设
+npm run sprites:bubu # 只转换布布
+npm run sprites:yier # 只转换一二
+```
+
+新增宠物：把 GIF 放进 `assets/`，在 `tools/sprites.config.json` 的 `presets` 里加一项，然后重新运行 `npm run sprites`。转换器会同时更新 `assets/sprites/sprites.js` 清单，应用启动时自动读取，不需要改渲染代码。
+
+常用配置项：
+
+- `frames`：输出帧数（默认取 GIF 全部帧；现有角色为 10 帧）。
+- `cutRatio`：身体填充起始高度，默认 `0.60`。
+- `bottomRatio`：身体填充结束高度，默认 `0.94`。
+- `skipWhitePeel` / `bodyOverride`：白色本体角色（如一二）需要分别设为 `true` 和 `[255,255,255]`。
+- `trimStrip`：是否清理底部会压住键盘的细残条。
+- `frameBottomRatios`：按帧号单独覆盖 `bottomRatio`，例如 `{ "3": 0.84 }`。
+
+一次性转换（不写配置）：
+
+```bash
+node tools/gif-to-sprites.js \
+  --src assets/new-pet.gif \
+  --out assets/sprites/new-pet \
+  --name 新宠物 \
+  --frames 10 --cut 0.6 --bottom 0.94 --trim-strip
+```
 
 ## 说明
 

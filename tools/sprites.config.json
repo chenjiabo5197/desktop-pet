@@ -1,0 +1,31 @@
+{
+  "presets": {
+    "bubu": {
+      "name": "布布",
+      "src": "assets/bubu-source.gif",
+      "out": "assets/sprites/bubu",
+      "target": 320,
+      "cutRatio": 0.6,
+      "bottomRatio": 0.94,
+      "frames": 10,
+      "skipWhitePeel": false,
+      "trimStrip": true,
+      "frameBottomRatios": {
+        "3": 0.84,
+        "8": 0.84
+      }
+    },
+    "yier": {
+      "name": "一二",
+      "src": "assets/yier-hi.gif",
+      "out": "assets/sprites/yier",
+      "target": 320,
+      "cutRatio": 0.6,
+      "bottomRatio": 0.94,
+      "frames": 10,
+      "skipWhitePeel": true,
+      "bodyOverride": [255, 255, 255],
+      "trimStrip": false
+    }
+  }
+}

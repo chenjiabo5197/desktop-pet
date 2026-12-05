@@ -24,10 +24,13 @@ let lastPointer = { x: 0, y: 0 };
 
 const TYPING_GLYPHS = ['哒', '嗒', '✦', '·', '叮', '✧', '吧', '咚'];
 const CHEERS = ['敲敲敲～', '我在呢！', '加油鸭', '噼里啪啦', '收到！', '你打字好快'];
-const SPRITES = [
-  { dir: 'assets/sprites/bubu/', frames: 10, delay: 100, name: '布布' },
-  { dir: 'assets/sprites/yier/', frames: 10, delay: 80, name: '一二' }
-];
+// 素材清单由 tools/gif-to-sprites.js 生成；没生成时用内置配置兜底。
+const SPRITES = (window.SPRITE_MANIFEST && window.SPRITE_MANIFEST.length)
+  ? window.SPRITE_MANIFEST
+  : [
+      { dir: 'assets/sprites/bubu/', frames: 10, delay: 100, name: '布布' },
+      { dir: 'assets/sprites/yier/', frames: 10, delay: 80, name: '一二' }
+    ];
 
 let spriteIndex = 0;
 let frameIndex = 0;

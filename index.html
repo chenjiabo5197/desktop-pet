@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>桌面小熊</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="pet" class="pet variant-bu">
+    <div class="controls" id="controls">
+      <button class="ctrl" id="btn-variant" title="切换配色">◐</button>
+      <button class="ctrl" id="btn-through" title="鼠标穿透开关（也可按 Ctrl+Alt+Shift+T）">▣</button>
+      <button class="ctrl" id="btn-quit" title="退出（也可按 Ctrl+Alt+Shift+Q）">×</button>
+    </div>
+
+    <div class="bubble" id="bubble"></div>
+    <div class="particles" id="particles"></div>
+
+    <img id="sprite" class="sprite" alt="" draggable="false">
+    <svg class="bear" viewBox="0 0 240 220" aria-hidden="true">
+      <ellipse class="shadow" cx="120" cy="203" rx="72" ry="9"/>
+
+      <g id="keyboard">
+        <rect x="52" y="164" width="136" height="34" rx="9" class="kb-body"/>
+        <rect x="59" y="171" width="122" height="20" rx="4" class="kb-bed"/>
+        <g class="keys">
+          <rect x="64" y="175" width="9" height="6" rx="2"/><rect x="76" y="175" width="9" height="6" rx="2"/>
+          <rect x="88" y="175" width="9" height="6" rx="2"/><rect x="100" y="175" width="9" height="6" rx="2"/>
+          <rect x="112" y="175" width="9" height="6" rx="2"/><rect x="124" y="175" width="9" height="6" rx="2"/>
+          <rect x="136" y="175" width="9" height="6" rx="2"/><rect x="148" y="175" width="9" height="6" rx="2"/>
+          <rect x="70" y="184" width="34" height="5" rx="2"/><rect x="110" y="184" width="20" height="5" rx="2"/><rect x="136" y="184" width="21" height="5" rx="2"/>
+        </g>
+      </g>
+
+      <g id="body-group">
+        <ellipse class="body" cx="120" cy="147" rx="53" ry="46"/>
+        <ellipse class="belly" cx="120" cy="156" rx="33" ry="29"/>
+      </g>
+
+      <g id="arm-left" class="arm">
+        <path class="arm-stroke" d="M82 138 Q68 157 84 177"/>
+        <circle class="paw" cx="84" cy="177" r="12"/>
+      </g>
+      <g id="arm-right" class="arm">
+        <path class="arm-stroke" d="M158 138 Q172 157 156 177"/>
+        <circle class="paw" cx="156" cy="177" r="12"/>
+      </g>
+
+      <g id="head">
+        <circle class="ear" cx="82" cy="66" r="19"/>
+        <circle class="ear-inner" cx="82" cy="66" r="10"/>
+        <circle class="ear" cx="158" cy="66" r="19"/>
+        <circle class="ear-inner" cx="158" cy="66" r="10"/>
+        <circle class="head" cx="120" cy="94" r="58"/>
+        <ellipse class="eye-patch" cx="100" cy="91" rx="14" ry="17"/>
+        <ellipse class="eye-patch" cx="140" cy="91" rx="14" ry="17"/>
+        <ellipse class="face" cx="120" cy="105" rx="43" ry="35"/>
+
+        <g id="eyes">
+          <ellipse class="eye" cx="100" cy="91" rx="6.5" ry="8.5"/>
+          <ellipse class="eye" cx="140" cy="91" rx="6.5" ry="8.5"/>
+          <circle class="glint" cx="102" cy="88" r="2.1"/>
+          <circle class="glint" cx="142" cy="88" r="2.1"/>
+        </g>
+
+        <ellipse class="muzzle" cx="120" cy="116" rx="13" ry="10"/>
+        <ellipse class="nose" cx="120" cy="112" rx="4" ry="3"/>
+        <path class="mouth" d="M120 115 Q120 121 114 120 M120 115 Q120 121 126 120"/>
+        <circle class="cheek" cx="86" cy="111" r="8"/>
+        <circle class="cheek" cx="154" cy="111" r="8"/>
+      </g>
+    </svg>
+
+    <div class="zzz" id="zzz"><span>z</span><span>z</span><span>Z</span></div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

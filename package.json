@@ -1,0 +1,16 @@
+{
+  "name": "round-bear-desktop-pet",
+  "version": "1.0.0",
+  "description": "A Windows desktop pet that types with your keyboard and follows your mouse.",
+  "main": "main.js",
+  "scripts": {
+    "start": "node launch.js",
+    "input-server": "node input-server.js"
+  },
+  "author": "WorkBuddy",
+  "license": "MIT",
+  "dependencies": {
+    "electron": "^45.6.1",
+    "uiohook-napi": "^1.5.5"
+  }
+}

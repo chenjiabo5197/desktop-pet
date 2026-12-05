@@ -1,0 +1,254 @@
+:root {
+  --body: #c78758;
+  --belly: #f6ddbd;
+  --ear: #a56640;
+  --eye-patch: transparent;
+  --ink: #4b3328;
+  --look-x: 0px;
+  --look-y: 0px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pet {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  transition: filter .2s ease;
+}
+
+.pet:active { cursor: grabbing; }
+
+.pet.variant-bu {
+  --body: #c78758;
+  --belly: #f6ddbd;
+  --ear: #a56640;
+  --eye-patch: transparent;
+}
+
+.pet.variant-yi {
+  --body: #f7f4ee;
+  --belly: #ffffff;
+  --ear: #4c443f;
+  --eye-patch: #4c443f;
+  --ink: #3d342f;
+}
+
+.bear {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 6px 10px rgba(80, 50, 30, .18));
+}
+
+.sprite {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: none;
+  pointer-events: none;
+  transform: translate(var(--look-x), var(--look-y));
+  transition: transform .12s ease-out;
+  filter: drop-shadow(0 6px 10px rgba(80, 50, 30, .18));
+}
+.pet.custom-sprite .bear { display: none; }
+.pet.custom-sprite .sprite { display: block; }
+.pet.custom-sprite.typing .sprite {
+  animation: sprite-type .16s ease-in-out infinite alternate;
+}
+@keyframes sprite-type {
+  from { transform: translate(var(--look-x), var(--look-y)) translateY(-2px) rotate(-1deg); }
+  to   { transform: translate(var(--look-x), var(--look-y)) translateY(2px) rotate(1deg); }
+}
+
+.shadow { fill: rgba(74, 48, 31, .14); }
+
+.kb-body { fill: #f3dcc0; stroke: #c49b70; stroke-width: 2; }
+.kb-bed { fill: #e4c49e; }
+.keys rect { fill: #fffaf1; stroke: #c9a77f; stroke-width: .7; }
+
+.body { fill: var(--body); }
+.belly { fill: var(--belly); }
+.ear { fill: var(--body); }
+.ear-inner { fill: var(--ear); }
+.head { fill: var(--body); }
+.face { fill: var(--belly); }
+.eye-patch { fill: var(--eye-patch); }
+.eye { fill: var(--ink); }
+.glint { fill: #fff; opacity: .9; }
+.muzzle { fill: var(--belly); }
+.nose { fill: #6b4434; }
+.mouth {
+  fill: none;
+  stroke: #6b4434;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.cheek { fill: #ff9c9c; opacity: .38; }
+
+.arm-stroke {
+  fill: none;
+  stroke: var(--body);
+  stroke-width: 23;
+  stroke-linecap: round;
+}
+.paw { fill: var(--body); }
+
+#head {
+  transform-box: view-box;
+  transform-origin: 120px 150px;
+  transform: rotate(var(--head-rot, 0deg)) translateX(var(--head-shift, 0px));
+  transition: transform .18s ease-out;
+}
+
+#eyes {
+  transform: translate(var(--look-x), var(--look-y));
+  transition: transform .12s ease-out;
+}
+
+.arm {
+  transform-box: view-box;
+  transform-origin: 120px 140px;
+}
+
+.pet.typing #arm-left {
+  animation: tap-left .16s ease-in-out infinite alternate;
+}
+.pet.typing #arm-right {
+  animation: tap-right .16s ease-in-out infinite alternate;
+}
+
+@keyframes tap-left {
+  from { transform: translateY(-5px) rotate(-4deg); }
+  to   { transform: translateY(3px) rotate(2deg); }
+}
+@keyframes tap-right {
+  from { transform: translateY(3px) rotate(2deg); }
+  to   { transform: translateY(-5px) rotate(-4deg); }
+}
+
+.pet.blink #eyes { animation: blink .16s ease-in-out; }
+@keyframes blink {
+  0%, 100% { transform: translate(var(--look-x), var(--look-y)) scaleY(1); }
+  50%      { transform: translate(var(--look-x), var(--look-y)) scaleY(.08); }
+}
+
+.pet.pop .bear { animation: pop .34s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes pop {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.09, .92); }
+  100% { transform: scale(1); }
+}
+
+.pet.sleeping #eyes { transform: translate(var(--look-x), var(--look-y)) scaleY(.08); }
+.pet.sleeping .bear { animation: breathe 3s ease-in-out infinite; }
+@keyframes breathe {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(3px); }
+}
+
+.zzz {
+  position: absolute;
+  top: 6px;
+  right: 18px;
+  display: none;
+  font: 700 18px/1 "Comic Sans MS", "Segoe UI", sans-serif;
+  color: #8c7bb5;
+  letter-spacing: 3px;
+  pointer-events: none;
+}
+.pet.sleeping .zzz { display: flex; }
+.zzz span { animation: float-z 1.8s ease-in-out infinite; }
+.zzz span:nth-child(2) { animation-delay: .35s; font-size: 15px; }
+.zzz span:nth-child(3) { animation-delay: .7s; font-size: 12px; }
+@keyframes float-z {
+  0%   { opacity: 0; transform: translate(0, 6px) scale(.8); }
+  40%  { opacity: .9; }
+  100% { opacity: 0; transform: translate(14px, -22px) scale(1.15); }
+}
+
+.bubble {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%) translateY(6px) scale(.9);
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .96);
+  border: 1.5px solid rgba(190, 150, 120, .5);
+  box-shadow: 0 4px 12px rgba(90, 60, 40, .13);
+  color: #6b4a36;
+  font: 600 13px/1.3 "Microsoft YaHei", "PingFang SC", sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.bubble.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.particles {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.particle {
+  position: absolute;
+  font: 700 16px/1 "Segoe UI Emoji", "Microsoft YaHei", sans-serif;
+  color: #d1784f;
+  text-shadow: 0 1px 2px rgba(255,255,255,.8);
+  animation: float-up 1.15s ease-out forwards;
+}
+@keyframes float-up {
+  0%   { opacity: 0; transform: translate(0, 0) scale(.6); }
+  18%  { opacity: 1; transform: translate(-4px, -12px) scale(1.1); }
+  100% { opacity: 0; transform: translate(var(--drift), -62px) scale(.85); }
+}
+
+.controls {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  gap: 3px;
+  opacity: 0;
+  transition: opacity .18s ease;
+  z-index: 5;
+}
+.pet:hover .controls,
+.pet.through .controls { opacity: 1; }
+
+.ctrl {
+  width: 21px;
+  height: 21px;
+  padding: 0;
+  border: 1px solid rgba(150, 110, 85, .35);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .92);
+  color: #8a6349;
+  font: 700 12px/1 "Segoe UI", sans-serif;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.ctrl:hover { background: #fff; color: #c05f3c; }
+.pet.through .bear { opacity: .55; }

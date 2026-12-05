@@ -8,10 +8,20 @@ const PET_HEIGHT = 300;
 let petWindow = null;
 let inputProcess = null;
 let clickThrough = false;
+// 主进程自己维护的逻辑坐标。不要用 getPosition()/getBounds() 反推，
+// 150% 缩放下这两者每次往返都会带舍入误差，位置会累积漂移。
+let petPos = null;
 
 if (!app.requestSingleInstanceLock()) {
   app.quit();
+  return; // CommonJS 顶层 return：不继续注册 whenReady，避免出现第二个窗口
 }
+
+app.on('second-instance', () => {
+  if (petWindow && !petWindow.isDestroyed()) {
+    petWindow.showInactive();
+  }
+});
 
 function sendBounds() {
   if (!petWindow || petWindow.isDestroyed()) return;
@@ -48,7 +58,9 @@ function createWindow() {
   petWindow.loadFile(path.join(__dirname, 'index.html'));
   petWindow.webContents.on('did-finish-load', sendBounds);
   petWindow.on('move', sendBounds);
-  petWindow.on('closed', () => { petWindow = null; });
+  petWindow.on('closed', () => { petWindow = null; petPos = null; });
+
+  petPos = { x: area.x + area.width - PET_WIDTH - 28, y: area.y + area.height - PET_HEIGHT - 28 };
 }
 
 function startInputServer() {
@@ -92,19 +104,31 @@ function registerShortcuts() {
 
 ipcMain.on('pet-drag-move', (_event, dx, dy) => {
   if (!petWindow || petWindow.isDestroyed()) return;
-  const current = petWindow.getBounds();
+  if (!petPos) {
+    const [x, y] = petWindow.getPosition();
+    petPos = { x, y };
+  }
   const area = screen.getPrimaryDisplay().workArea;
 
   const nextX = Math.max(
-    area.x - current.width + 70,
-    Math.min(current.x + dx, area.x + area.width - 70)
+    area.x - PET_WIDTH + 70,
+    Math.min(petPos.x + dx, area.x + area.width - 70)
   );
   const nextY = Math.max(
-    area.y - current.height + 70,
-    Math.min(current.y + dy, area.y + area.height - 70)
+    area.y - PET_HEIGHT + 70,
+    Math.min(petPos.y + dy, area.y + area.height - 70)
   );
 
-  petWindow.setBounds({ x: Math.round(nextX), y: Math.round(nextY), width: current.width, height: current.height });
+  petPos = { x: nextX, y: nextY };
+
+  // 必须用 setBounds 并把宽高写死：setPosition 在非整数缩放下会让窗口
+  // 每次移动 +1~2px，拖久了宠物就"越拖越大"。
+  petWindow.setBounds({
+    x: Math.round(petPos.x),
+    y: Math.round(petPos.y),
+    width: PET_WIDTH,
+    height: PET_HEIGHT
+  });
 });
 
 ipcMain.on('pet-toggle-through', () => setClickThrough(!clickThrough));

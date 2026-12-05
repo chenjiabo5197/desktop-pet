@@ -14,12 +14,7 @@ const keyNames = new Map(
     .map(([name, code]) => [code, name])
 );
 
-const MODIFIER_KEYS = new Set([
-  'SHIFT', 'CONTROL', 'ALT', 'META',
-  'CAPSLOCK', 'NUMLOCK', 'LSHIFT', 'RSHIFT',
-  'LCONTROL', 'RCONTROL', 'LALT', 'RALT', 'LWIN', 'RWIN'
-]);
-
+// 修饰键也要发：按下 Shift/Ctrl/Alt 时，键盘上对应键帽要有按下的反馈。
 let lastMoveSent = 0;
 const MOVE_THROTTLE_MS = 33;
 
@@ -29,7 +24,6 @@ function send(payload) {
 
 uIOhook.on('keydown', (event) => {
   const rawName = keyNames.get(event.keycode) || String(event.keycode);
-  if (MODIFIER_KEYS.has(rawName.toUpperCase())) return;
 
   send({
     type: 'keydown',
